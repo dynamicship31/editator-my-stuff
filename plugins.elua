@@ -1,0 +1,414 @@
+-- Drop this file inside your .config/editator directory
+
+theme = "nord"
+
+--set_autocomplete(false)
+
+local switch = {
+    
+    vellum_dim = function()
+        set_color("reset_color",          {214, 209, 198}) -- warm dim vellum canvas
+        set_color("default_color",        {36,  33,  29})  -- deep espresso ink
+        set_color("line_count_bg",        {214, 209, 198}) -- seamless gutter
+        set_color("line_count_fg",        {122, 116, 106}) -- quiet warm gray
+        set_color("cursor_line_count_bg", {199, 193, 180}) -- subtle active-line tint
+        set_color("cursor_line_count_fg", {15,  94,  156}) -- calm deep cobalt
+        set_color("keyword",              {138, 46,  112}) -- muted plum-rose
+        set_color("loop_and_if",          {138, 46,  112}) -- consistent control flow
+        set_color("special_keyword",      {74,  72,  168}) -- soft twilight indigo
+        set_color("built_in_function",    {24,  106, 115}) -- muted sea teal
+        set_color("type",                 {42,  92,  148}) -- slate sapphire
+        set_color("string",               {156, 52,  36})  -- warm terracotta-crimson
+        set_color("comment",              {112, 108, 102}) -- low-contrast stone note
+        set_color("bottom_bar_bg",        {196, 190, 177}) -- recessed status bar
+        set_color("bottom_bar_fg",        {46,  42,  38})  -- crisp dark bar label
+    end,
+
+    cupertino = function()
+        set_color("reset_color",          {250, 250, 252}) -- clean off-white canvas
+        set_color("default_color",        {29,  29,  31})  -- rich graphite text
+        set_color("line_count_bg",        {250, 250, 252}) -- seamless gutter
+        set_color("line_count_fg",        {142, 142, 147}) -- muted system gray
+        set_color("cursor_line_count_bg", {238, 244, 255}) -- soft tint highlight
+        set_color("cursor_line_count_fg", {0,   122, 255}) -- Apple system blue
+        set_color("keyword",              {155, 35,  147}) -- Xcode-style magenta/plum
+        set_color("loop_and_if",          {155, 35,  147}) -- consistent control flow
+        set_color("special_keyword",      {88,  86,  214}) -- system indigo
+        set_color("built_in_function",    {10,  132, 255}) -- crisp cerulean blue
+        set_color("type",                 {39,  42,  216}) -- deep cobalt / type accent
+        set_color("string",               {196, 26,  22})  -- classic Xcode crimson string
+        set_color("comment",              {110, 118, 129}) -- calm slate comment
+        set_color("bottom_bar_bg",        {242, 242, 247}) -- subtle toolbar surface
+        set_color("bottom_bar_fg",        {58,  58,  60})  -- legible dark gray bar text
+        set_color("selection_bg",         {0,135,255})
+    end,
+
+    brightsapphire = function()
+        set_color("reset_color",          {230, 230, 232})
+        set_color("default_color",        {0, 0, 0})
+        set_color("cursor_line_count_fg", {0, 135, 255})
+        set_color("cursor_line_count_bg", {230, 230, 232})
+        set_color("line_count_fg",        {100, 100, 110})
+        set_color("line_count_bg",        {230, 230, 232})
+        set_color("bottom_bar_bg",        {240, 240, 255})
+        set_color("bottom_bar_fg",        {0, 0, 10})
+        set_color("keyword",              {0, 135, 255})
+        set_color("loop_and_if",          {0, 135, 255})
+        set_color("special_keyword",      {0, 135, 255})
+        set_color("string",               {70, 150, 70})
+        set_color("built_in_function",    {30, 140, 120})
+        set_color("type",                 {100, 135, 255})
+        set_color("comment",              {150, 120, 120})
+    end,
+
+    darksapphire = function()
+        set_color("autocomplete",         {100,100,100})
+        set_color("reset_color",          {23, 23, 25})
+        set_color("default_color",        {220, 220, 230})
+        set_color("cursor_line_count_fg", {0, 135, 255})
+        set_color("cursor_line_count_bg", {23, 23, 25})
+        set_color("line_count_fg",        {130, 130, 140})
+        set_color("line_count_bg",        {23, 23, 25})
+        set_color("bottom_bar_bg",        {23, 23, 25})
+        set_color("bottom_bar_fg",        {200, 200, 220})
+        set_color("keyword",              {0, 135, 255})
+        set_color("loop_and_if",          {0, 135, 255})
+        set_color("special_keyword",      {0, 135, 255})
+        set_color("string",               {200, 200, 250})
+        set_color("built_in_function",    {140, 240, 230})
+        set_color("type",                 {100, 135, 255})
+        set_color("comment",              {150, 120, 120})
+    end,
+
+    rosepine = function()
+        set_color("reset_color",          {25, 23, 36})
+        set_color("comment",              {110, 106, 134})
+        set_color("default_color",        {224, 222, 244})
+        set_color("keyword",              {235, 111, 146})
+        set_color("string",               {166, 217, 236})
+        set_color("special_keyword",      {196, 167, 231})
+        set_color("line_count_bg",        {31, 29, 46})
+        set_color("bottom_bar_bg",        {31, 29, 46})
+        set_color("line_count_fg",        {131, 129, 146})
+        set_color("cursor_line_count_bg", {51, 49, 66})
+        set_color("cursor_line_count_fg", {246, 193, 119})
+        set_color("type",                 {196, 167, 231})
+        set_color("loop_and_if",          {210, 150, 250})
+    end,
+
+    classic = function()
+        set_color("reset_color",          {31, 31, 31})
+        set_color("default_color",        {220,220,220})
+        set_color("keyword",              {197, 134, 192})
+        set_color("type",                 {18, 180, 200})
+        set_color("built_in_function",    {0, 135, 255})
+        set_color("loop_and_if",          {175, 95, 215})
+        set_color("special_keyword",      {215, 95, 255})
+        set_color("string",               {100, 170, 100})
+        set_color("comment",              {102, 102, 102})
+    end,
+
+    nord = function()
+        set_color("autocomplete",         {100,100,120})
+        set_color("reset_color",          {46,52,64})    -- nord0
+        set_color("default_color",        {216,222,233})  -- nord6
+        set_color("line_count_bg",        {46,52,64})    -- nord0
+        set_color("line_count_fg",        {76,86,106})   -- nord3
+        set_color("cursor_line_count_bg", {59,66,82})    -- nord1
+        set_color("cursor_line_count_fg", {236,239,244}) -- nord6
+        set_color("keyword",              {129,161,193}) -- nord9
+        set_color("loop_and_if",          {180,142,173}) -- nord15
+        set_color("special_keyword",      {129,161,193}) -- nord9
+        set_color("built_in_function",    {136,192,208}) -- nord8
+        set_color("type",                 {143,188,187}) -- nord7
+        set_color("string",               {163,190,140}) -- nord14
+        set_color("comment",              {76,86,106})   -- nord3
+        set_color("bottom_bar_bg",        {59,66,82})    -- nord1
+        set_color("bottom_bar_fg",        {216,222,233})  -- nord6
+    end,
+
+    yetanothertheme = function()
+        set_color("reset_color",          {15,15,22})
+        set_color("default_color",        {210,225,240})
+        set_color("line_count_bg",        {15,15,22})
+        set_color("line_count_fg",        {65,70,95})
+        set_color("cursor_line_count_bg", {30,32,48})
+        set_color("cursor_line_count_fg", {0,230,255})
+        set_color("keyword",              {255,0,128})
+        set_color("loop_and_if",          {255,80,180})
+        set_color("special_keyword",      {180,90,255})
+        set_color("built_in_function",    {0,215,255})
+        set_color("type",                 {255,190,0})
+        set_color("string",               {0,230,140})
+        set_color("comment",              {90,100,130})
+        set_color("bottom_bar_bg",        {22,22,35})
+        set_color("bottom_bar_fg",        {0,230,255})
+    end,
+
+    gruberdarker = function() -- Trying to mimic it kinda.
+        set_color("reset_color",          {24,24,24})
+        set_color("line_count_bg",        {24,24,24})
+        set_color("line_count_fg",        {67,67,67})
+        set_color("cursor_line_count_bg", {24,24,24})
+        set_color("cursor_line_count_fg", {255,255,0})
+        set_color("default_color",        {228,228,239})
+        set_color("keyword",              {255,221,51})
+        set_color("built_in_function",    {150,166,200})
+        set_color("type",                 {149,169,159})
+        set_color("loop_and_if",          {255,151,151})
+        set_color("special_keyword",      {67,67,240})
+        set_color("comment",              {204,140,60})
+        set_color("bottom_bar_bg",        {28,18,18})
+    end,
+
+    batman = function()
+        set_color("reset_color",          {18,18,18})
+        set_color("default_color",        {220,220,220})
+        set_color("cursor_line_count_bg", {18,18,18})
+        set_color("cursor_line_count_fg", {220,220,0})
+        set_color("line_count_bg",        {18,18,18})
+        set_color("line_count_fg",        {55,55,55})
+    end,
+
+    blueberry = function()
+        set_color("reset_color",          {20,20,50})
+        set_color("default_color",        {236,234,252})
+        set_color("line_count_fg",        {67,116,145})
+        set_color("line_count_bg",        {18,18,18})
+        set_color("cursor_line_count_fg", {100,100,150})
+        set_color("cursor_line_count_bg", {38,38,48})
+        set_color("keyword",              {214,240,255})
+        set_color("loop_and_if",          {159,159,250})
+        set_color("special_keyword",      {120,120,200})
+        set_color("bottom_bar_bg",        {22,22,22})
+    end,
+
+    cherry = function()
+        set_color("reset_color",          {30,30,30})
+        set_color("cursor_line_count_bg", {60,8,20})
+        set_color("cursor_line_count_fg", {247,138,168})
+        set_color("line_count_bg",        {101,26,49})
+        set_color("line_count_fg",        {0,0,0})
+        set_color("keyword",              {180,0,0})
+        set_color("special_keyword",      {255,0,0})
+        set_color("string",               {255,100,100})
+        set_color("comment",              {180,0,0})
+        set_color("default_color",        {230,200,200})
+        set_color("bottom_bar_bg",        {200,100,100})
+    end,
+
+    day = function()
+        set_color("reset_color",          {255,255,255})
+        set_color("keyword",              {255,100,0})
+        set_color("cursor_line_count_bg", {0,0,0})
+        set_color("cursor_line_count_fg", {100,100,255})
+        set_color("line_count_bg",        {100,100,100})
+        set_color("string",               {200,100,100})
+        set_color("default_color",        {0,0,0})
+        set_color("comment",              {140,140,140})
+        set_color("bottom_bar_bg",        {200,200,200})
+        set_color("bottom_bar_fg",        {0,0,0})
+        set_color("loop_and_if",          {60,60,200})
+    end,
+
+    ash = function()
+        set_color("reset_color",          {20,20,20})
+        set_color("cursor_line_count_bg", {42,42,42})
+        set_color("cursor_line_count_fg", {189,189,189})
+        set_color("line_count_bg",        {20,20,20})
+        set_color("line_count_fg",        {74,74,74})
+        set_color("keyword",              {197,134,192})
+        set_color("string",               {206,145,120})
+        set_color("comment",              {74,74,74})
+        set_color("special_keyword",      {220,220,170})
+    end,
+
+    deepsea = function()
+        set_color("reset_color",          {0,13,24})
+        set_color("cursor_line_count_bg", {0,36,58})
+        set_color("cursor_line_count_fg", {41,182,246})
+        set_color("line_count_bg",        {0,13,24})
+        set_color("line_count_fg",        {0,42,64})
+        set_color("keyword",              {0,188,212})
+        set_color("string",               {128,222,235})
+        set_color("comment",              {26,74,90})
+        set_color("special_keyword",      {77,208,225})
+    end,
+
+    elixir = function()
+        set_color("reset_color",          {17,8,32})
+        set_color("cursor_line_count_bg", {42,21,69})
+        set_color("cursor_line_count_fg", {176,138,224})
+        set_color("line_count_bg",        {17,8,32})
+        set_color("line_count_fg",        {61,40,96})
+        set_color("keyword",              {255,121,198})
+        set_color("string",               {224,200,122})
+        set_color("comment",              {108,138,158})
+        set_color("special_keyword",      {157,125,232})
+    end,
+
+    turbo = function()
+        set_color("reset_color",          {0,0,170})
+        set_color("keyword",              {255,255,0})
+        set_color("string",               {0,255,255})
+        set_color("comment",              {0,255,0})
+        set_color("built_in_function",    {0,255,255})
+        set_color("type",                 {255,255,255})
+        set_color("special_keyword",      {255,180,0})
+        set_color("cursor_line_count_bg", {0,0,140})
+        set_color("cursor_line_count_fg", {255,255,255})
+        set_color("line_count_bg",        {0,0,170})
+        set_color("line_count_fg",        {170,170,170})
+        set_color("default_color",        {255,255,255})
+        set_color("bottom_bar_bg",        {150,150,150})
+        set_color("bottom_bar_fg",        {0,0,0})
+    end,
+
+    spring = function()
+        set_color("reset_color",          {62,62,62})
+        set_color("type",                 {220,220,0})
+        set_color("comment",              {140,140,140})
+        set_color("string",               {50,170,50})
+        set_color("keyword",              {255,140,140})
+        set_color("cursor_line_count_fg", {60,60,170})
+        set_color("cursor_line_count_bg", {0,0,0})
+        set_color("line_count_bg",        {62,62,62})
+    end,
+
+    hackerino = function()
+        set_color("reset_color",          {0,0,0})
+        set_color("type",                 {200,0,200})
+        set_color("comment",              {50,50,50})
+        set_color("string",               {100,167,100})
+        set_color("keyword",              {100,100,255})
+        set_color("line_count_fg",        {100,100,100})
+        set_color("line_count_bg",        {0,0,0})
+        set_color("cursor_line_count_bg", {0,0,0})
+        set_color("cursor_line_count_fg", {250,250,250})
+        set_color("bottom_bar_bg",        {12,12,12})
+        set_color("default_color",        {228,228,239})
+        set_color("built_in_function",    {252,180,55})
+    end,
+
+    hackerino2 = function()
+        set_color("reset_color",          {0,0,0})
+        set_color("type",                 {200,0,200})
+        set_color("comment",              {250,150,100})
+        set_color("string",               {100,167,100})
+        set_color("keyword",              {100,100,255})
+        set_color("line_count_fg",        {100,100,100})
+        set_color("line_count_bg",        {0,0,0})
+        set_color("cursor_line_count_bg", {0,0,0})
+        set_color("cursor_line_count_fg", {250,250,250})
+        set_color("bottom_bar_bg",        {12,12,12})
+        set_color("default_color",        {228,228,239})
+        set_color("built_in_function",    {45,250,250})
+        set_color("selection_bg",         {150,150,180})
+        set_color("autocomplete",         {100,100,100})
+    end,
+
+    purpoison = function() -- MMMMM, PURPLEEEEE
+        set_color("bottom_bar_bg",        {50,50,200})
+        set_color("reset_color",          {10,10,20})
+        set_color("line_count_fg",        {100,100,100})
+        set_color("line_count_bg",        {12,12,50})
+        set_color("cursor_line_count_bg", {25,25,100})
+        set_color("cursor_line_count_fg", {255,220,220})
+        set_color("keyword",              {150,150,250})
+        set_color("built_in_function",    {160,50,200})
+        set_color("loop_and_if",          {170,120,250})
+        set_color("string",               {100,150,150})
+        set_color("bottom_bar_fg",        {255,255,255})
+    end,
+
+    dracula = function()
+        set_color("reset_color",          {40,42,54})
+        set_color("default_color",        {248,248,242})
+        set_color("cursor_line_count_bg", {68,71,90})
+        set_color("comment",              {98,114,164})
+        set_color("keyword",              {255,121,198})
+        set_color("special_keyword",      {189,147,249})
+        set_color("type",                 {139,233,253})
+        set_color("built_in_function",    {80,250,123})
+        set_color("string",               {241,250,140})
+        set_color("loop_and_if",          {189,147,249})
+        set_color("line_count_fg",        {98,114,164})
+        set_color("cursor_line_count_fg", {248,248,242})
+        set_color("line_count_bg",        {40,42,54})
+        set_color("bottom_bar_bg",        {98,114,164})
+        set_color("bottom_bar_fg",        {0,0,0})
+    end,
+
+    catpuccino = function()
+        set_color("reset_color",          {30,30,46})
+        set_color("cursor_line_count_bg", {49,50,68})
+        set_color("default_color",        {205,214,244})
+        set_color("comment",              {127,132,156})
+        set_color("keyword",              {203,166,247})
+        set_color("special_keyword",      {245,194,231})
+        set_color("built_in_function",    {137,180,250})
+        set_color("type",                 {249,226,175})
+        set_color("string",               {166,227,161})
+        set_color("loop_and_if",          {203,166,247})
+        set_color("line_count_fg",        {108,112,134})
+        set_color("line_count_bg",        {30,30,46})
+        set_color("cursor_line_count_fg", {205,214,244})
+        set_color("bottom_bar_fg",        {180,190,254})
+        set_color("bottom_bar_bg",        {20,20,36})
+    end,
+
+    tokyonight = function()
+        set_color("reset_color",          {36,40,59})
+        set_color("default_color",        {192,202,245})
+        set_color("keyword",              {122,162,247})
+        set_color("built_in_function",    {122,162,247})
+        set_color("special_keyword",      {125,207,255})
+        set_color("type",                 {125,207,255})
+        set_color("comment",              {86,95,137})
+        set_color("line_count_bg",        {16,20,39})
+        set_color("line_count_fg",        {86,95,137})
+        set_color("cursor_line_count_bg", {46,50,69})
+        set_color("cursor_line_count_fg", {146,150,169})
+        set_color("string",               {158,206,106})
+    end,
+
+    monokai = function()
+        set_color("reset_color",            {39,40,34})
+        set_color("default_color",          {248,248,242})
+        set_color("keyword",                {253,151,31})
+        set_color("loop_and_if",            {249,38,114})
+        set_color("special_keyword",        {166,226,46})
+        set_color("comment",                {117,113,94})
+        set_color("built_in_function",    {102,217,239})
+        set_color("type",                 {102,217,239})
+        set_color("string",               {230,219,116})
+        set_color("line_count_bg",        {39,40,34})
+        set_color("line_count_fg",        {117,113,94})
+        set_color("cursor_line_count_bg", {73,72,62})
+        set_color("cursor_line_count_fg", {248,248,242})
+        set_color("bottom_bar_bg",        {73,72,62})
+        set_color("bottom_bar_fg",        {248,248,242})
+    end
+}
+
+
+if switch[theme] then
+    switch[theme]()
+end
+
+qol = false
+
+if qol then
+    -- Automatic Parenthesis Plugin
+
+    set_autocomplete(true)
+
+    local closers = { ["("] = ")", ["["] = "]", ["{"] = "}", ["\""] = "\"", ["'"] = "'" }
+
+    on("char", function(ch)
+        local close = closers[ch]
+        if close then
+            insert_at_cursor(close) -- inserted after the cursor, cursor stays between the pair
+        end
+    end)
+end
